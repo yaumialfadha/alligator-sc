@@ -1,0 +1,64 @@
+import Image from "next/image";
+import { site, waLink } from "@/lib/site";
+
+const stats = [
+  { value: "10+", label: "Tahun pengalaman" },
+  { value: "500+", label: "Murid lulus program" },
+  { value: "8", label: "Pelatih bersertifikat" },
+];
+
+export default function Hero() {
+  return (
+    <section className="bg-water-800 text-white">
+      <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-20 md:grid-cols-[1.2fr_1fr] md:py-28">
+        <div>
+          <p className="mb-4 text-sm font-semibold uppercase tracking-[0.25em] text-water-300">
+            Sekolah Renang Anak &amp; Remaja
+          </p>
+          <h1 className="font-display text-4xl font-extrabold leading-tight md:text-5xl">
+            {site.tagline}
+          </h1>
+          <p className="mt-5 max-w-xl text-lg leading-relaxed text-water-100">
+            {site.description}
+          </p>
+          <div className="mt-9 flex flex-wrap gap-4">
+            <a
+              href={waLink()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-md bg-white px-7 py-3.5 font-bold text-water-800 hover:bg-water-100"
+            >
+              Jadwalkan Kelas Percobaan
+            </a>
+            <a
+              href="#program"
+              className="rounded-md border border-water-400 px-7 py-3.5 font-bold text-white hover:bg-water-700"
+            >
+              Lihat Program
+            </a>
+          </div>
+          <dl className="mt-12 grid max-w-md grid-cols-3 gap-6 border-t border-water-700 pt-8">
+            {stats.map((s) => (
+              <div key={s.label}>
+                <dt className="sr-only">{s.label}</dt>
+                <dd className="font-display text-3xl font-extrabold">{s.value}</dd>
+                <dd className="mt-1 text-sm text-water-300">{s.label}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+
+        <div className="hidden justify-center md:flex">
+          <Image
+            src="/logo.png"
+            alt={`Logo ${site.name}`}
+            width={320}
+            height={320}
+            priority
+            className="rounded-full ring-8 ring-water-700"
+          />
+        </div>
+      </div>
+    </section>
+  );
+}
