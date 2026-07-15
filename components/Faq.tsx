@@ -1,3 +1,5 @@
+import Reveal from "@/components/Reveal";
+
 const faqs = [
   {
     q: "Mulai usia berapa anak dapat mengikuti kelas?",
@@ -25,13 +27,18 @@ export default function Faq() {
   return (
     <section id="faq" className="bg-water-50 py-20">
       <div className="mx-auto max-w-3xl px-4">
-        <p className="text-sm font-semibold uppercase tracking-[0.25em] text-water-600">
-          FAQ
-        </p>
-        <h2 className="mt-3 font-display text-3xl font-extrabold text-water-900">
-          Pertanyaan yang Sering Diajukan
-        </h2>
-        <div className="mt-10 divide-y divide-water-100 rounded-xl bg-white shadow-sm ring-1 ring-water-100">
+        <Reveal>
+          <p className="text-sm font-semibold uppercase tracking-[0.25em] text-water-600">
+            FAQ
+          </p>
+          <h2 className="mt-3 font-display text-3xl font-extrabold text-water-900">
+            Pertanyaan yang Sering Diajukan
+          </h2>
+        </Reveal>
+        <Reveal
+          delay={100}
+          className="mt-10 divide-y divide-water-100 rounded-xl bg-white shadow-sm ring-1 ring-water-100"
+        >
           {faqs.map((f) => (
             <details key={f.q} className="group p-6">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-water-900">
@@ -52,7 +59,7 @@ export default function Faq() {
               <p className="mt-3 leading-relaxed text-slate-600">{f.a}</p>
             </details>
           ))}
-        </div>
+        </Reveal>
       </div>
     </section>
   );

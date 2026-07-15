@@ -87,7 +87,10 @@ export default function Navbar() {
       </nav>
 
       {open && (
-        <ul className="md:hidden border-t border-water-100 bg-white px-4 pb-4">
+        <ul
+          className="animate-fade-up md:hidden border-t border-water-100 bg-white px-4 pb-4"
+          style={{ animationDuration: "0.25s" }}
+        >
           {links.map((l) => (
             <li key={l.href}>
               <a

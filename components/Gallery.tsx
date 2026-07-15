@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Reveal from "@/components/Reveal";
 
 const photos = [
   {
@@ -38,22 +39,22 @@ export default function Gallery() {
   return (
     <section id="galeri" className="bg-water-800 py-20">
       <div className="mx-auto max-w-6xl px-4">
-        <div className="max-w-2xl">
+        <Reveal className="max-w-2xl">
           <p className="text-sm font-semibold uppercase tracking-[0.25em] text-water-300">
             Galeri
           </p>
           <h2 className="mt-3 font-display text-3xl font-extrabold text-white">
             Dokumentasi Kegiatan
           </h2>
-        </div>
+        </Reveal>
         <div className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-3">
-          {photos.map((p) => (
-            <figure
+          {photos.map((p, i) => (
+            <Reveal
               key={p.src}
-              className={`group relative overflow-hidden rounded-lg ring-1 ring-water-600 ${
-                p.wide ? "col-span-2" : ""
-              }`}
+              delay={(i % 3) * 80}
+              className={p.wide ? "col-span-2" : ""}
             >
+              <figure className="group relative overflow-hidden rounded-lg ring-1 ring-water-600">
               <div className={`relative ${p.wide ? "aspect-[8/5]" : "aspect-[4/5]"}`}>
                 <Image
                   src={p.src}
@@ -66,7 +67,8 @@ export default function Gallery() {
               <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-water-900/90 to-transparent px-4 pb-3 pt-10 text-sm font-medium text-white">
                 {p.caption}
               </figcaption>
-            </figure>
+              </figure>
+            </Reveal>
           ))}
         </div>
       </div>

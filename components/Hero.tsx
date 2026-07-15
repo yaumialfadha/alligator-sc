@@ -12,7 +12,7 @@ export default function Hero() {
     <section className="bg-water-800 text-white">
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-12 md:grid-cols-[1.2fr_1fr] md:py-28">
         <div>
-          <div className="mb-6 flex items-center gap-4 md:hidden">
+          <div className="animate-fade-up mb-6 flex items-center gap-4 md:hidden">
             <Image
               src="/asc-logo.png"
               alt={`Logo ${site.name}`}
@@ -25,16 +25,25 @@ export default function Hero() {
               Sekolah Renang Anak &amp; Remaja
             </p>
           </div>
-          <p className="mb-4 hidden text-sm font-semibold uppercase tracking-[0.25em] text-water-300 md:block">
+          <p className="animate-fade-up mb-4 hidden text-sm font-semibold uppercase tracking-[0.25em] text-water-300 md:block">
             Sekolah Renang Anak &amp; Remaja
           </p>
-          <h1 className="font-display text-4xl font-extrabold leading-tight md:text-5xl">
+          <h1
+            className="animate-fade-up font-display text-4xl font-extrabold leading-tight md:text-5xl"
+            style={{ animationDelay: "100ms" }}
+          >
             {site.tagline}
           </h1>
-          <p className="mt-5 max-w-xl text-lg leading-relaxed text-water-100">
+          <p
+            className="animate-fade-up mt-5 max-w-xl text-lg leading-relaxed text-water-100"
+            style={{ animationDelay: "200ms" }}
+          >
             {site.description}
           </p>
-          <div className="mt-9 flex flex-wrap gap-4">
+          <div
+            className="animate-fade-up mt-9 flex flex-wrap gap-4"
+            style={{ animationDelay: "300ms" }}
+          >
             <a
               href={waLink()}
               target="_blank"
@@ -50,7 +59,10 @@ export default function Hero() {
               Lihat Program
             </a>
           </div>
-          <dl className="mt-12 grid max-w-md grid-cols-3 gap-6 border-t border-water-700 pt-8">
+          <dl
+            className="animate-fade-up mt-12 grid max-w-md grid-cols-3 gap-6 border-t border-water-700 pt-8"
+            style={{ animationDelay: "400ms" }}
+          >
             {stats.map((s) => (
               <div key={s.label}>
                 <dt className="sr-only">{s.label}</dt>
@@ -61,7 +73,10 @@ export default function Hero() {
           </dl>
         </div>
 
-        <div className="hidden justify-center md:flex">
+        <div
+          className="animate-fade-up hidden justify-center md:flex"
+          style={{ animationDelay: "250ms" }}
+        >
           <Image
             src="/asc-logo.png"
             alt={`Logo ${site.name}`}

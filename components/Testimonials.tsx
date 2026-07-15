@@ -1,4 +1,5 @@
 import { StarIcon } from "@/components/icons";
+import Reveal from "@/components/Reveal";
 
 const testimonials = [
   {
@@ -24,20 +25,18 @@ const testimonials = [
 export default function Testimonials() {
   return (
     <section className="mx-auto max-w-6xl px-4 py-20">
-      <div className="max-w-2xl">
+      <Reveal className="max-w-2xl">
         <p className="text-sm font-semibold uppercase tracking-[0.25em] text-water-600">
           Testimoni
         </p>
         <h2 className="mt-3 font-display text-3xl font-extrabold text-water-900">
           Apa Kata Orang Tua &amp; Murid
         </h2>
-      </div>
+      </Reveal>
       <div className="mt-12 grid gap-6 md:grid-cols-3">
-        {testimonials.map((t) => (
-          <figure
-            key={t.name}
-            className="flex flex-col rounded-xl bg-white p-7 shadow-sm ring-1 ring-water-100"
-          >
+        {testimonials.map((t, i) => (
+          <Reveal key={t.name} delay={i * 100}>
+            <figure className="flex h-full flex-col rounded-xl bg-white p-7 shadow-sm ring-1 ring-water-100">
             <div className="flex gap-1 text-water-600" aria-label="Rating 5 dari 5">
               {Array.from({ length: 5 }, (_, i) => (
                 <StarIcon key={i} />
@@ -50,7 +49,8 @@ export default function Testimonials() {
               <p className="font-bold text-water-900">{t.name}</p>
               <p className="text-sm text-slate-500">{t.role}</p>
             </figcaption>
-          </figure>
+            </figure>
+          </Reveal>
         ))}
       </div>
     </section>

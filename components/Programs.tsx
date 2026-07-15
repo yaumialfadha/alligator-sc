@@ -1,5 +1,6 @@
 import { waLink } from "@/lib/site";
 import { CheckIcon } from "@/components/icons";
+import Reveal from "@/components/Reveal";
 
 const programs = [
   {
@@ -28,7 +29,7 @@ export default function Programs() {
   return (
     <section id="program" className="bg-water-50 py-20">
       <div className="mx-auto max-w-6xl px-4">
-        <div className="max-w-2xl">
+        <Reveal className="max-w-2xl">
           <p className="text-sm font-semibold uppercase tracking-[0.25em] text-water-600">
             Program
           </p>
@@ -39,13 +40,14 @@ export default function Programs() {
             Setiap kelas dibatasi maksimal enam murid per pelatih agar setiap anak
             mendapat perhatian penuh.
           </p>
-        </div>
+        </Reveal>
 
         <div className="mx-auto mt-12 grid max-w-4xl gap-6 md:grid-cols-2">
-          {programs.map((p) => (
-            <div
+          {programs.map((p, i) => (
+            <Reveal
               key={p.name}
-              className="flex flex-col overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-water-100"
+              delay={i * 120}
+              className="flex flex-col overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-water-100 hover:-translate-y-1 hover:shadow-lg"
             >
               <div className="bg-water-700 px-7 py-5 text-white">
                 <h3 className="font-display text-xl font-bold">{p.name}</h3>
@@ -74,7 +76,7 @@ export default function Programs() {
                   Tanya Jadwal &amp; Biaya
                 </a>
               </div>
-            </div>
+            </Reveal>
           ))}
         </div>
       </div>

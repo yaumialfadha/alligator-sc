@@ -1,5 +1,6 @@
 import { site, waLink } from "@/lib/site";
 import { ClockIcon, MapPinIcon, WhatsAppIcon } from "@/components/icons";
+import Reveal from "@/components/Reveal";
 
 const infos = [
   ...site.locations.map((loc) => ({
@@ -20,7 +21,7 @@ export default function Contact() {
     <section id="kontak" className="bg-water-800 py-20 text-white">
       <div className="mx-auto max-w-6xl px-4">
         <div className="grid items-center gap-10 md:grid-cols-2">
-          <div>
+          <Reveal>
             <p className="text-sm font-semibold uppercase tracking-[0.25em] text-water-300">
               Pendaftaran
             </p>
@@ -50,12 +51,13 @@ export default function Contact() {
                 @{site.instagram}
               </a>
             </div>
-          </div>
+          </Reveal>
 
           <div className="grid gap-4">
-            {infos.map((info) => (
-              <div
+            {infos.map((info, i) => (
+              <Reveal
                 key={info.title}
+                delay={i * 100}
                 className="flex items-start gap-4 rounded-lg bg-water-700 p-5 ring-1 ring-water-600"
               >
                 <span className="mt-0.5 text-water-300">
@@ -69,7 +71,7 @@ export default function Contact() {
                     </p>
                   ))}
                 </div>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>

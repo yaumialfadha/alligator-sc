@@ -1,4 +1,5 @@
 import { AwardIcon, ChartIcon, ShieldIcon, UsersIcon } from "@/components/icons";
+import Reveal from "@/components/Reveal";
 
 const features = [
   {
@@ -26,7 +27,7 @@ const features = [
 export default function About() {
   return (
     <section id="tentang" className="mx-auto max-w-6xl px-4 py-20">
-      <div className="max-w-2xl">
+      <Reveal className="max-w-2xl">
         <p className="text-sm font-semibold uppercase tracking-[0.25em] text-water-600">
           Tentang Kami
         </p>
@@ -38,10 +39,10 @@ export default function About() {
           remaja. Setiap murid mengikuti jenjang yang jelas, dengan laporan
           perkembangan yang dapat dipantau orang tua.
         </p>
-      </div>
+      </Reveal>
       <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-        {features.map((f) => (
-          <div key={f.title}>
+        {features.map((f, i) => (
+          <Reveal key={f.title} delay={i * 100}>
             <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-water-700 text-white">
               <f.icon />
             </div>
@@ -49,7 +50,7 @@ export default function About() {
               {f.title}
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-slate-600">{f.desc}</p>
-          </div>
+          </Reveal>
         ))}
       </div>
     </section>
