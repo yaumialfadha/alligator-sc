@@ -26,7 +26,7 @@ export default function Navbar() {
             alt={`Logo ${site.name}`}
             width={44}
             height={44}
-            className="rounded-full"
+            className="rounded-full ring-1 ring-water-100"
           />
           <span className="font-display text-lg font-extrabold text-water-900 leading-tight">
             ALLIGATOR
@@ -59,13 +59,22 @@ export default function Navbar() {
           </li>
         </ul>
 
-        <button
-          type="button"
-          aria-label={open ? "Tutup menu" : "Buka menu"}
-          aria-expanded={open}
-          onClick={() => setOpen(!open)}
-          className="md:hidden rounded-lg p-2 text-water-700 hover:bg-water-50"
-        >
+        <div className="flex items-center gap-2 md:hidden">
+          <a
+            href={waLink()}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-md bg-water-700 px-4 py-2 text-sm font-bold text-white"
+          >
+            Daftar
+          </a>
+          <button
+            type="button"
+            aria-label={open ? "Tutup menu" : "Buka menu"}
+            aria-expanded={open}
+            onClick={() => setOpen(!open)}
+            className="rounded-lg p-2 text-water-700 hover:bg-water-50"
+          >
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
             {open ? (
               <path d="M6 6l12 12M18 6L6 18" />
@@ -73,7 +82,8 @@ export default function Navbar() {
               <path d="M4 7h16M4 12h16M4 17h16" />
             )}
           </svg>
-        </button>
+          </button>
+        </div>
       </nav>
 
       {open && (
@@ -89,16 +99,6 @@ export default function Navbar() {
               </a>
             </li>
           ))}
-          <li className="pt-3">
-            <a
-              href={waLink()}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="block rounded-md bg-water-700 px-5 py-2.5 text-center font-bold text-white"
-            >
-              Daftar Sekarang
-            </a>
-          </li>
         </ul>
       )}
     </header>

@@ -10,9 +10,22 @@ const stats = [
 export default function Hero() {
   return (
     <section className="bg-water-800 text-white">
-      <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-20 md:grid-cols-[1.2fr_1fr] md:py-28">
+      <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-12 md:grid-cols-[1.2fr_1fr] md:py-28">
         <div>
-          <p className="mb-4 text-sm font-semibold uppercase tracking-[0.25em] text-water-300">
+          <div className="mb-6 flex items-center gap-4 md:hidden">
+            <Image
+              src="/logo.png"
+              alt={`Logo ${site.name}`}
+              width={72}
+              height={72}
+              priority
+              className="rounded-full"
+            />
+            <p className="text-sm font-semibold uppercase tracking-[0.25em] text-water-300">
+              Sekolah Renang Anak &amp; Remaja
+            </p>
+          </div>
+          <p className="mb-4 hidden text-sm font-semibold uppercase tracking-[0.25em] text-water-300 md:block">
             Sekolah Renang Anak &amp; Remaja
           </p>
           <h1 className="font-display text-4xl font-extrabold leading-tight md:text-5xl">
