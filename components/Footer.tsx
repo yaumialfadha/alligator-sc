@@ -6,7 +6,7 @@ export default function Footer() {
     <footer className="mt-auto bg-water-900 py-8 text-water-100">
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-3 px-4 text-center">
         <Image
-          src="/logo.png"
+          src="/asc-logo.png"
           alt={`Logo ${site.name}`}
           width={56}
           height={56}

@@ -22,7 +22,7 @@ export default function Navbar() {
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
         <Link href="#" className="flex items-center gap-3">
           <Image
-            src="/logo.png"
+            src="/asc-logo.png"
             alt={`Logo ${site.name}`}
             width={44}
             height={44}

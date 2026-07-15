@@ -14,7 +14,7 @@ export default function Hero() {
         <div>
           <div className="mb-6 flex items-center gap-4 md:hidden">
             <Image
-              src="/logo.png"
+              src="/asc-logo.png"
               alt={`Logo ${site.name}`}
               width={72}
               height={72}
@@ -63,7 +63,7 @@ export default function Hero() {
 
         <div className="hidden justify-center md:flex">
           <Image
-            src="/logo.png"
+            src="/asc-logo.png"
             alt={`Logo ${site.name}`}
             width={320}
             height={320}
